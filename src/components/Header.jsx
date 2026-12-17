@@ -12,7 +12,7 @@ export function Header({ sombre, onBasculerTheme }) {
             </nav>
             <div className="header-actions">
                 <button type="button" className="bouton-theme" onClick={onBasculerTheme}>
-                    Thème sombre
+                    {sombre ? "Thème claire" : "Thème sombre"}
                 </button>
                 <a href="#panier" className="bouton bouton-contour">Mon panier</a>
             </div>
