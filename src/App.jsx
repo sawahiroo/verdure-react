@@ -14,11 +14,20 @@ import {Conseil} from "./components/Conseil.jsx";
 import {Bandeau} from "./components/Bandeau.jsx";
 
 function App() {
+
+  const [recherche, setRecherche] = useState("");
+  const termeRecherche = recherche.trim().toLowerCase();
   const [sombre, setSombre] = useState(false);
 
   function basculerTheme() {
     setSombre(!sombre);
   }
+
+  const planteRecherche = plantes.filter((plante) => {
+    const nomPlant = plante.nom.toLowerCase().includes(termeRecherche);
+    const nomLatin = plante.nomLatin.toLowerCase().includes(termeRecherche);
+    return !(!nomPlant && !nomLatin);
+  });
 
   return (
     <div className={sombre ? "site sombre" : "site"}>
@@ -35,11 +44,11 @@ function App() {
         <section className="boutique">
           <div className="boutique-entete">
             <h2>Toutes nos plantes</h2>
-            <p className="nb-plantes">{plantes.length} plantes</p>
+            <p className="nb-plantes">{planteRecherche.length} plantes</p>
           </div>
 
           <div className="outils">
-            <input type="search" placeholder="Rechercher une plante…" />
+            <input type="search" placeholder="Rechercher une plante…" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
             <select>
               <option value="toutes">Toutes les difficultés</option>
               <option value="facile">Facile</option>
@@ -49,7 +58,7 @@ function App() {
           </div>
 
           <div className="produits">
-            {plantes.map((plante) => (
+            {planteRecherche.map((plante) => (
               <CartePlante key={plante.id} plantes={plante} />
             ))}
           </div>
