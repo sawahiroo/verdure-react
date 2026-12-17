@@ -4,10 +4,12 @@
 
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
+import { conseilsPlantes } from "./data/conseil.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
-import {CartePlante} from "./components/CartePlante.jsx";
-import {Header} from "./components/Header.jsx";
+import { CartePlante } from "./components/CartePlante.jsx";
+import { Header } from "./components/Header.jsx";
+import {Conseil} from "./components/Conseil.jsx";
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -54,7 +56,9 @@ function App() {
           <button type="button" className="bouton">Vider le panier</button>
         </aside>
       </div>
-
+      {conseilsPlantes.map((conseilsPlante) => (
+          <Conseil key={conseilsPlante.id} titre={conseilsPlante.titre} texte={conseilsPlante.texte} />
+      ))}
       <Footer />
     </div>
   );
