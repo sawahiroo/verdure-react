@@ -10,6 +10,8 @@ import Footer from "./components/Footer.jsx";
 
 const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
 
+const PetitPrix = (plante) => (plante.prix < 15 ? "Petit prix" : null);
+
 function App() {
   const [sombre, setSombre] = useState(false);
 
@@ -61,6 +63,9 @@ function App() {
                 <div>
                   <div className="produit-image" style={{ backgroundColor: plante.couleur }}></div>
                   <p className="etiquette">{LIBELLES[plante.difficulte]}</p>
+                  {PetitPrix(plante) && (
+                    <p className="etiquette etiquette-prix">{PetitPrix(plante)}</p>
+                  )}
                   <h3>{plante.nom}</h3>
                   <p className="nom-latin">{plante.nomLatin}</p>
                 </div>
