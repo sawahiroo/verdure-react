@@ -19,7 +19,7 @@ function App() {
   return (
     <div className={sombre ? "site sombre" : "site"}>
 
-      <Header onBasculerTheme={basculerTheme} />
+      <Header onBasculerTheme={basculerTheme} sombre={sombre} />
 
       <Hero />
 
