@@ -25,3 +25,6 @@ App.jsx
 |_>Panier.jsx
 
 > Le theme reste dans App que on ne déplace pas le useState dans un composant.
+
+
+Nomel = N1, N5, N6
