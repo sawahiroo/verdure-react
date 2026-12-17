@@ -42,7 +42,7 @@ function App() {
 
           <div className="produits">
             {plantes.map((plante) => (
-              <CartePlante plantes={plante} />
+              <CartePlante key={plante.id} plantes={plante} />
             ))}
           </div>
         </section>
