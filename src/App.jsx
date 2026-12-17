@@ -5,11 +5,13 @@
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
 import { conseilsPlantes } from "./data/conseil.js";
+import { bandeauMessage } from "./data/message.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import { CartePlante } from "./components/CartePlante.jsx";
 import { Header } from "./components/Header.jsx";
 import {Conseil} from "./components/Conseil.jsx";
+import {Bandeau} from "./components/Bandeau.jsx";
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -22,6 +24,10 @@ function App() {
     <div className={sombre ? "site sombre" : "site"}>
 
       <Header onBasculerTheme={basculerTheme} sombre={sombre} />
+
+      {bandeauMessage?.map((item) => (
+          <Bandeau key={item.id} message={item} />
+      ))}
 
       <Hero />
 
