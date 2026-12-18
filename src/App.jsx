@@ -58,9 +58,14 @@ function App() {
           </div>
 
           <div className="produits">
-            {planteRecherche.map((plante) => (
+            {planteRecherche.length === 0 ? (
+                <div className="message-vide">
+                <p>Aucune plante ne correspond à votre recherche.</p>
+                  <button onClick={() => setRecherche("")}>Réinitialiser la recherche</button>
+                </div>
+            ) : ( planteRecherche.map((plante) => (
               <CartePlante key={plante.id} plantes={plante} />
-            ))}
+            )))}
           </div>
         </section>
 
