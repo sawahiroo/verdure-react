@@ -1,7 +1,7 @@
 import {formaterPrix} from "../utils/format.js";
 import { useState } from "react";
 
-export function CartePlante({ plantes }) {
+export function CartePlante({ plantes, onAjouter }) {
 
     const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
     const PetitPrix = (plantes) => (plantes.prix < 15 ? "Petit prix" : null);
@@ -27,7 +27,7 @@ export function CartePlante({ plantes }) {
                 </div>
                 <div className="produit-bas">
                   <p className="prix">{formaterPrix(plantes.prix)}</p>
-                  <button type="button" className="bouton-ajouter">Ajouter</button>
+                  <button type="button" className="bouton-ajouter" onClick={() => onAjouter(plantes)}>Ajouter</button>
                 </div>
               </article>
     )
