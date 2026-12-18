@@ -18,7 +18,16 @@ function App() {
   const [recherche, setRecherche] = useState("");
   const [difficulte, setDifficulte] = useState("toutes");
   const [sombre, setSombre] = useState(false);
+  const [panier, setPanier] = useState([]);
   const termeRecherche = recherche.trim().toLowerCase();
+
+  function ajouterAuPanier(plante) {
+    setPanier((panierActuel) => [...panierActuel, plante]);
+  }
+
+  function formaterPrix(prix) {
+    return `${Number(prix).toFixed(2).replace(".", ",")} €`;
+  }
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -70,15 +79,25 @@ function App() {
                     <button onClick={() => {setRecherche("");setDifficulte("toutes");}}>Réinitialiser la recherche</button>
                   </div>
               ) : ( planteDifficulte.map((plante) => (
-                <CartePlante key={plante.id} plantes={plante} />)))}
+                <CartePlante key={plante.id} plantes={plante} onAjouter={() => ajouterAuPanier(plante)} />)))}
           </div>
         </section>
 
         <aside className="panier" id="panier">
-          <h2>Mon panier (0)</h2>
-          <p className="panier-vide">Votre panier est vide.</p>
-          <p className="panier-total">Total : 0,00 €</p>
-          <button type="button" className="bouton">Vider le panier</button>
+          <h2>Mon panier ({panier.length})</h2>
+          {panier.length === 0 ? (
+            <p className="panier-vide">Votre panier est vide.</p>
+          ) : (
+            <ul className="panier-lignes">
+              {panier.map((plante, index) => (
+                <li key={`${plante.id}-${index}`}>{plante.nom} · {formaterPrix(plante.prix)}</li>
+              ))}
+            </ul>
+          )}
+          <p className="panier-total">
+            Total : {formaterPrix(panier.reduce((total, plante) => total + Number(plante.prix), 0))}
+          </p>
+          <button type="button" className="bouton" onClick={() => setPanier([])}>Vider le panier</button>
         </aside>
       </div>
       {conseilsPlantes.map((conseilsPlante) => (
