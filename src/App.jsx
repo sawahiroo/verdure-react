@@ -19,6 +19,12 @@ function App() {
   const termeRecherche = recherche.trim().toLowerCase();
   const [sombre, setSombre] = useState(false);
 
+  const [difficulte , setDifficulte] = useState("")
+  const planteDifficulte = plantes.filter((plante) => {
+    return plante.difficulte === difficulte;
+  });
+  console.log(planteDifficulte);
+
   function basculerTheme() {
     setSombre(!sombre);
   }
@@ -49,7 +55,7 @@ function App() {
 
           <div className="outils">
             <input type="search" placeholder="Rechercher une plante…" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
-            <select>
+            <select onChange={(e) => setDifficulte(e.target.value)} value={difficulte}>
               <option value="toutes">Toutes les difficultés</option>
               <option value="facile">Facile</option>
               <option value="intermediaire">Intermédiaire</option>
