@@ -16,14 +16,9 @@ import {Bandeau} from "./components/Bandeau.jsx";
 function App() {
 
   const [recherche, setRecherche] = useState("");
-  const termeRecherche = recherche.trim().toLowerCase();
+  const [difficulte, setDifficulte] = useState("toutes");
   const [sombre, setSombre] = useState(false);
-
-  const [difficulte , setDifficulte] = useState("")
-  const planteDifficulte = plantes.filter((plante) => {
-    return plante.difficulte === difficulte;
-  });
-  console.log(planteDifficulte);
+  const termeRecherche = recherche.trim().toLowerCase();
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -33,6 +28,11 @@ function App() {
     const nomPlant = plante.nom.toLowerCase().includes(termeRecherche);
     const nomLatin = plante.nomLatin.toLowerCase().includes(termeRecherche);
     return !(!nomPlant && !nomLatin);
+  });
+
+  const planteDifficulte = planteRecherche.filter((plante) => {
+    if (difficulte === "toutes") return true;
+    return plante.difficulte === difficulte;
   });
 
   return (
@@ -50,7 +50,7 @@ function App() {
         <section className="boutique">
           <div className="boutique-entete">
             <h2>Toutes nos plantes</h2>
-            <p className="nb-plantes">{planteRecherche.length} plantes</p>
+            <p className="nb-plantes">{planteDifficulte.length} plantes</p>
           </div>
 
           <div className="outils">
@@ -64,14 +64,13 @@ function App() {
           </div>
 
           <div className="produits">
-            {planteRecherche.length === 0 ? (
-                <div className="message-vide">
-                <p>Aucune plante ne correspond à votre recherche.</p>
-                  <button onClick={() => setRecherche("")}>Réinitialiser la recherche</button>
-                </div>
-            ) : ( planteRecherche.map((plante) => (
-              <CartePlante key={plante.id} plantes={plante} />
-            )))}
+            {planteDifficulte.length === 0 ? (
+                  <div className="message-vide">
+                  <p>Aucune plante ne correspond à votre recherche.</p>
+                    <button onClick={() => {setRecherche("");setDifficulte("toutes");}}>Réinitialiser la recherche</button>
+                  </div>
+              ) : ( planteDifficulte.map((plante) => (
+                <CartePlante key={plante.id} plantes={plante} />)))}
           </div>
         </section>
 
